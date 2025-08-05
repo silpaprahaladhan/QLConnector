@@ -1,0 +1,44 @@
+﻿@model QLConnector.Models.SavedQueryModel
+
+@{
+    ViewData["Title"] = "Query Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Split the connection string only by ';'
+    var parts = Model.ConnectionString.Split(';', StringSplitOptions.RemoveEmptyEntries);
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Query Details</h3>
+        </div>
+
+        <div class="card-body">
+            @if (Model == null)
+            {
+                <div class="alert alert-warning">No data available.</div>
+            }
+            else
+            {
+                <h5 class="mb-3">Login Details</h5>
+                <ul class="list-group mb-4">
+                    @foreach (var part in parts)
+                    {
+                        <li class="list-group-item">@part</li>
+                    }
+                </ul>
+
+                <dl class="row">
+                    <dt class="col-sm-3">SQL Type</dt>
+                    <dd class="col-sm-9">@Model.SqlType</dd>
+
+                    <dt class="col-sm-3">Condition (Where Clause)</dt>
+                    <dd class="col-sm-9">@Model.WhereClause</dd>
+                </dl>
+
+                <a href="@Url.Action("saved-queries", "Database")" class="btn btn-secondary mt-3">← Back to Saved Queries</a>
+            }
+        </div>
+    </div>
+</div>

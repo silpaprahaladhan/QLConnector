@@ -1,0 +1,51 @@
+﻿@model List<QLConnector.Models.SavedQueryModel>
+
+@{
+    ViewData["Title"] = "Saved Queries";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Saved Queries</h2>
+        </div>
+
+        <div class="card-body">
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+            else if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Connection String</th>
+                                <th>SQL Type</th>
+                                <th>SQL Query</th>
+                                <th>Condition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var query in Model)
+                            {
+                                <tr onclick="window.location.href='@Url.Action("QueryDetail", "Database", new { id = query.Id })'" style="cursor:pointer;">
+                                   <td>@query.ConnectionString</td>
+                                    <td>@query.SqlType</td>
+                                    <td><pre class="mb-0 small text-dark">@query.SqlQuery</pre></td>
+                                    <td>@query.WhereClause</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">No saved queries found.</div>
+            }
+        </div>
+    </div>
+</div>
